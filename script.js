@@ -1,29 +1,12 @@
-// PERSONALISE THIS FILE BEFORE PUBLISHING.
-// Replace the example values with your real public profile URLs and contact details.
-const profile = {
-  linkedin: "https://www.linkedin.com/in/rhithick-krishnan-34b681264/",
-  github: "https://github.com/cyberdood33",
-  tryhackme: "https://tryhackme.com/p/rhithickkrish?utm_campaign=social_share&utm_medium=social&utm_content=profile&cardVersion=226ecbd300e8&utm_source=copy&share_date=2026-12-02&sharerId=640b73ed81a61800614b57af",
-  email: "rhithickkrishnan4@gmail.com"
-};
-
-document.getElementById("linkedin-link").href = profile.linkedin;
-document.getElementById("github-link").href = profile.github;
-document.getElementById("thm-link").href = profile.tryhackme;
-document.getElementById("email-link").href = `mailto:${profile.email}`;
-document.querySelectorAll('a[href^="mailto:"]').forEach(link => {
-  link.href = `mailto:${profile.email}`;
-});
-document.getElementById("year").textContent = new Date().getFullYear();
-
-const menuButton = document.querySelector(".menu-toggle");
-const nav = document.querySelector(".nav");
-menuButton.addEventListener("click", () => {
-  const open = nav.classList.toggle("open");
-  menuButton.setAttribute("aria-expanded", String(open));
-  menuButton.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
-});
-nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-  nav.classList.remove("open");
-  menuButton.setAttribute("aria-expanded", "false");
-}));
+const menu=document.querySelector(".nav-toggle"),nav=document.querySelector(".topbar nav");
+menu.addEventListener("click",()=>nav.classList.toggle("open"));
+nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>nav.classList.remove("open")));
+document.getElementById("year").textContent=new Date().getFullYear();
+const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");revealObserver.unobserve(entry.target)}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>revealObserver.observe(el));
+const progress=document.getElementById("scrollProgress");
+addEventListener("scroll",()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+"%"},{passive:true});
+const stats=window.PORTFOLIO_STATS||{};
+for(const [key,id] of [["rooms","roomsMetric"],["rank","rankMetric"],["streak","streakMetric"]]){
+ const value=stats[key]; if(value!==undefined && value!==null && String(value).trim()!=="")document.getElementById(id).textContent=value;
+}
